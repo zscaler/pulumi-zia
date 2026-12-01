@@ -177,5 +177,6 @@ func Provider() p.Provider {
 	if err != nil {
 		panic(fmt.Errorf("unable to build ZIA provider: %w", err))
 	}
-	return prov
+	// Treat string lists as unordered sets in Diff and Read for every resource.
+	return withOrderInsensitiveStringLists(prov)
 }

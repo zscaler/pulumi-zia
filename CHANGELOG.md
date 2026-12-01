@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.4.3 (December 1 2026)
+
+### Bug Fix
+
+- String lists are now compared as unordered sets in `pulumi preview` and `pulumi refresh`, for every resource. ZIA treats these lists (IP addresses, URLs, countries, categories, protocols, ...) as sets and often returns them in a different order. Previously, reordering values in a program, for example `ipAddresses` in `FwIpSourceGroup` or `urls` in `UrlCategory`, showed as an update, and a refresh could report drift when ZIA returned the same values re-sorted. Reordering is no longer a change, while adding, removing or changing a value still is. A refresh keeps your order when ZIA returns the same values.
+
+### Maintenance
+
+- Updated to [Zscaler-SDK-GO v3.8.63](https://github.com/zscaler/zscaler-sdk-go/releases/tag/v3.8.63).
+
+## 1.4.2 (November 23, 2026)
 
 ### Maintenance
 
